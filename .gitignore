@@ -1,0 +1,15 @@
+.venv/
+.adk/
+.env
+*.pyc
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+e2e_results.json
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/environments/*.private.tfvars
+dist/
+build/
+*.egg-info/

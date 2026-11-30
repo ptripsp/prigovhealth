@@ -1,0 +1,9 @@
+fastapi>=0.115.0,<1
+uvicorn[standard]>=0.32.0,<1
+mcp>=1.6.0,<3
+httpx>=0.28.0,<1
+pydantic>=2.8.0,<3
+pydantic-settings>=2.6.0,<3
+google-cloud-bigquery>=3.25.0,<4
+opentelemetry-sdk>=1.30.0,<2
+opentelemetry-exporter-gcp-trace>=1.9.0,<2

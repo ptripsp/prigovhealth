@@ -1,0 +1,51 @@
+# Cloud Build CI/CD pipeline (runs as dedicated datasus-advisor-deployer SA)
+options:
+  logging: CLOUD_LOGGING_ONLY
+
+substitutions:
+  _REGION: us-central1
+
+steps:
+  - id: lint-and-unit
+    name: ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+    entrypoint: bash
+    args:
+      - -c
+      - |
+        uv venv .venv --python 3.12
+        uv pip install --python .venv/bin/python -e ".[dev]"
+        .venv/bin/python -m ruff check datasus_advisor mcp_datasus tests deployment
+        .venv/bin/python -m pytest tests/unit -q
+        PYTHONPATH=mcp_datasus .venv/bin/python -m pytest mcp_datasus/tests -q
+
+  - id: eval
+    name: ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+    entrypoint: bash
+    env:
+      - GOOGLE_CLOUD_PROJECT=$PROJECT_ID
+      - GOOGLE_CLOUD_LOCATION=$_REGION
+      - GOOGLE_GENAI_USE_VERTEXAI=TRUE
+    args:
+      - -c
+      - .venv/bin/python -m pytest tests/eval -m eval -q
+
+  - id: deploy
+    name: ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+    entrypoint: bash
+    env:
+      - GOOGLE_CLOUD_PROJECT=$PROJECT_ID
+      - GOOGLE_CLOUD_LOCATION=$_REGION
+      - GOOGLE_GENAI_USE_VERTEXAI=TRUE
+    args:
+      - -c
+      - .venv/bin/python deployment/deploy.py
+
+  - id: e2e
+    name: ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+    entrypoint: bash
+    env:
+      - GOOGLE_CLOUD_PROJECT=$PROJECT_ID
+      - GOOGLE_CLOUD_LOCATION=$_REGION
+    args:
+      - -c
+      - .venv/bin/python tests/e2e/run_remote_stories.py

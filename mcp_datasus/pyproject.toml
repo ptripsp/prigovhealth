@@ -1,0 +1,34 @@
+[project]
+name = "mcp-datasus"
+version = "0.1.0"
+description = "Servidor MCP (StreamableHTTP /mcp) para consulta governada a dados publicos de saude do DATASUS (CNES, SIH, SIA, SIM, Vigilancia/OpenDataSUS)."
+requires-python = ">=3.11,<3.14"
+license = { text = "Apache-2.0" }
+dependencies = [
+  "fastapi>=0.115.0,<1",
+  "uvicorn[standard]>=0.32.0,<1",
+  "mcp>=1.6.0,<3",
+  "httpx>=0.28.0,<1",
+  "pydantic>=2.8.0,<3",
+  "pydantic-settings>=2.6.0,<3",
+  "google-cloud-bigquery>=3.25.0,<4",
+  "opentelemetry-sdk>=1.30.0,<2",
+  "opentelemetry-exporter-gcp-trace>=1.9.0,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0,<10",
+  "pytest-asyncio>=0.24.0,<2",
+  "ruff>=0.7.0,<1",
+]
+
+[project.scripts]
+mcp-datasus = "src.main:run_cli"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["src*"]

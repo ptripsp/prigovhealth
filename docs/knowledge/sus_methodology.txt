@@ -1,0 +1,30 @@
+METODOLOGIA E SISTEMAS PUBLICOS DE SAUDE DO BRASIL (DATASUS / SUS)
+
+1. CNES (Cadastro Nacional de Estabelecimentos de Saude)
+Registra estabelecimentos publicos e privados, leitos existentes, leitos conveniados ao SUS,
+leitos de UTI SUS, equipamentos de imagem e equipes vinculadas. Atualizacao mensal.
+
+2. SIH/SUS (Sistema de Informacoes Hospitalares)
+Baseada na AIH (Autorizacao de Internacao Hospitalar). Mede volume de internacoes financiadas
+pelo SUS, diagnostico principal segundo a CID-10, media de permanencia em dias, valor medio
+pago em BRL e desfecho hospitalar.
+
+3. SIA/SUS (Sistema de Informacoes Ambulatoriais)
+Consolida producao ambulatorial (consultas, exames, terapias) conforme grupos de procedimentos
+da tabela SIGTAP.
+
+4. SIM (Sistema de Informacoes sobre Mortalidade)
+Consolida Declaracoes de Obito (DO) por causa basica (CID-10), faixa etaria, sexo e municipio
+de residencia.
+
+5. Vigilancia Epidemiologica (SINAN / OpenDataSUS / PNI)
+Monitora agravos de notificacao compulsoria (dengue, SRAG) e cobertura vacinal do Programa
+Nacional de Imunizacoes (PNI).
+
+6. Privacidade, LGPD e Seguranca Clinica
+- Celulas agregadas com 1 a 4 registros (0 < n < 5) sao suprimidas como '<5' para impedir
+  reidentificacao indireta em municipios pequenos ou agravos raros.
+- Identificadores pessoais como CPF e Cartao Nacional de Saude (CNS, 15 digitos) sao redigidos
+  automaticamente em logs e memoria.
+- Dados publicos do DATASUS nao substituem avaliacao medica individual. Em caso de sintomas,
+  procure uma UBS, um profissional de saude ou ligue para o Disque Saude 136 (SAMU 192 em emergencias).

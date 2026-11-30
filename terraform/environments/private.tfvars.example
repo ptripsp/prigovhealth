@@ -1,0 +1,3 @@
+# Copy to <project_id>.private.tfvars (git-ignored)
+billing_account = "000000-000000-000000"
+alert_email     = "ops@example.com"
